@@ -3,12 +3,13 @@ from threading import Thread
 from pynput.mouse import Controller, Button
 from time import sleep
 from pynput.keyboard import KeyCode,Listener
-delay=0.2
-mouse=Controller()
+import tkinter as tk  
+import pyscreeze
 
-res = pyautogui.locateOnScreen("image.png")
-print(res)
-pyautogui.moveTo(res)
+pyscreeze.USE_IMAGE_NOT_FOUND_EXCEPTION = False
+
+delay=0.5
+mouse=Controller()
 
 class AutoClicker(Thread):
     clicking = False
@@ -19,18 +20,9 @@ class AutoClicker(Thread):
                     if AutoClicker.clicking:
                         res = pyautogui.locateOnScreen("image.png",confidence=0.8)
                         print(res)
-                        pyautogui.moveTo(res)
+                        if res is not None:
+                            break
                         mouse.click(Button.left)
-                        if res is None:
-                           res2 = pyautogui.locateOnScreen("image2.png",confidence=0.8)
-                           pyautogui.moveTo(res2)
-                           mouse.click(Button.left)
-                           sleep(0.5)
-                           if res2 is not None:
-                              res3 = pyautogui.locateOnScreen("image3.png",confidence=0.8)
-                              pyautogui.moveTo(res3)
-                              mouse.click(Button.left)
-                              sleep(0.5)
 
                     sleep(delay)
         except KeyboardInterrupt:
